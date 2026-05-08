@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayo Membaca!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gelap: '#0A0A0A',
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
+            }
+            .glow {
+                box-shadow: 0 0 15px rgba(250, 204, 21, 0.6);
+            }
+        }
+    </style>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            overflow: hidden; /* Mencegah scroll saat tombol lari */
+        }
+        
+        /* Animasi Buku Bergerak */
+        .buku-animasi {
+            animation: goyang 2s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes goyang {
+            0% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+            100% { transform: rotate(-5deg) scale(1); }
+        }
+        
+        /* Efek kilat pada teks */
+        .pesan {
+            animation: kedip 1.5s infinite alternate;
+        }
+        
+        @keyframes kedip {
+            from { opacity: 0.7; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gelap min-h-screen flex flex-col items-center justify-center text-white relative px-4">
+
+    <!-- Stiker Buku Bergerak -->
+    <div class="buku-animasi text-8xl text-yellow-400 mb-8 absolute top-10">
+        <i class="fa fa-book"></i>
+    </div>
+
+    <!-- Kotak Utama -->
+    <div class="text-center z-10 bg-black/60 p-10 rounded-2xl border border-yellow-500/30 glow">
+        <h1 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4 text-yellow-400 text-shadow">
+            Apakah kamu suka membaca? 📚
+        </h1>
+        
+        <p id="hasilPesan" class="text-lg md:text-xl text-gray-300 min-h-[30px] mb-8 font-semibold pesan">
+            <!-- Pesan akan muncul di sini -->
+        </p>
+
+        <div class="flex justify-center items-center gap-6 flex-wrap relative min-h-[80px]">
+            <button id="btnIya" class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-110 glow">
+                IYA ✅
+            </button>
+
+            <button id="btnTidak" class="bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 absolute">
+                TIDAK ❌
+            </button>
+        </div>
+    </div>
+
+    <!-- Partikel Hiasan -->
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 text-gray-600 text-sm">
+        <i class="fa fa-quote-left"></i> Membaca adalah jendela dunia <i class="fa fa-quote-right"></i>
+    </div>
+
+    <script>
+        const btnIya = document.getElementById('btnIya');
+        const btnTidak = document.getElementById('btnTidak');
+        const pesan = document.getElementById('hasilPesan');
+
+        // Daftar pesan positif tentang membaca
+        const kataMutiara = [
+            "Hebat! Membaca membuka wawasanmu ke dunia baru! 🌍📖",
+            "Tepat sekali! Buku adalah jendela dunia yang tak tertutup 🗝️✨",
+            "Keren! Dengan membaca, kamu bisa bepergian tanpa bergerak 🚀📚",
+            "Luarr biasa! Ilmu yang didapat dari membaca adalah harta abadi 💡❤️",
+            "Mantap! Semakin banyak baca, semakin banyak yang kamu tahu 🧠🌟"
+        ];
+
+        // Event klik tombol IYA
+        btnIya.addEventListener('click', () => {
+            const acak = Math.floor(Math.random() * kataMutiara.length);
+            pesan.innerHTML = kataMutiara[acak];
+            pesan.classList.add('text-yellow-300');
+        });
+
+        // Event klik tombol TIDAK (akan lari)
+        btnTidak.addEventListener('click', (e) => {
+            // Ukuran layar aman
+            const windowWidth = window.innerWidth - 150;
+            const windowHeight = window.innerHeight - 150;
+
+            // Posisi acak
+            const acakX = Math.floor(Math.random() * windowWidth);
+            const acakY = Math.floor(Math.random() * windowHeight);
+
+            // Terapkan posisi
+            e.target.style.position = 'absolute';
+            e.target.style.left = `${acakX}px`;
+            e.target.style.top = `${acakY}px`;
+        });
+    </script>
+</body>
+</html>
